@@ -12,7 +12,7 @@ Multi-label classification of Amazon satellite image chips: a fine-tuned Swin Tr
 
 The trained model runs on Hugging Face Spaces with a Gradio interface. Upload an RGB satellite image crop to see the predicted labels.
 
-👉 **[Open the live demo](https://huggingface.co/spaces/brkiii/amazon-satellite-radar)**
+👉 **[Open the live demo](https://huggingface.co/spaces/brkiii/amazon-satellite-swin)**
 
 ---
 
