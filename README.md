@@ -28,15 +28,12 @@ By implementing **Asymmetric Loss (ASL)**, the network dynamically down-weights 
 
 ---
 
-## 📈 Performance Metrics
+## 📈 Results
 
-The model achieves highly competitive validation scores within a lightweight 2-epoch training constraint, demonstrating immediate stability and generalizability:
+* **Kaggle leaderboard F2-score:** `0.92299` (private leaderboard, after 2 epochs of training)
 
-- **Kaggle Leaderboard Prediction (F2-Score):** `0.92299`
-- **Primary/Clear Accuracy:** `>94%`
-
-### Real-world Generalization Test:
-When evaluated on Out-of-Distribution (OOD) textbook remote sensing imagery outside the original Kaggle dataset, the model correctly extracted multi-label features: `clear` (94%), `road` (93%), `habitation` (90%), `primary` (85%), and `agriculture` (82%), confirming robust spatial understanding over mere pixel memorization.
+### Sanity check on an outside image
+As a quick qualitative check, I ran the model on a textbook remote sensing image that is not part of the Kaggle dataset. It assigned high confidence to the expected labels: `clear` (0.94), `road` (0.93), `habitation` (0.90), `primary` (0.85), `agriculture` (0.82). This is a single example, not a systematic evaluation.
 
 ---
 
