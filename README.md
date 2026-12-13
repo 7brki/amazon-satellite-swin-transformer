@@ -56,7 +56,7 @@ When evaluated on Out-of-Distribution (OOD) textbook remote sensing imagery outs
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/YOUR_GITHUB_USERNAME/amazon-satellite-swin-transformer.git](https://github.com/7brki/amazon-satellite-swin-transformer.git)
+   git clone https://github.com/7brki/amazon-satellite-swin-transformer.git
    cd amazon-satellite-swin-transformer
    ```
 
