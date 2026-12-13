@@ -1,30 +1,28 @@
-# 🌍 Amazon Rainforest Satellite Imagery Classification using Swin Transformer & Asymmetric Loss (ASL)
+# 🌍 Amazon Rainforest Satellite Imagery Classification with Swin Transformer & Asymmetric Loss
 
 [![Hugging Face Spaces](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Spaces-blue)](https://huggingface.co/spaces/brkiii/amazon-satellite-radar)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat&logo=pytorch&logoColor=white)](https://pytorch.org/)
 
-An end-to-end multi-label remote sensing and spatial data science project designed to detect 17 distinct atmospheric and ecological conditions in the Amazon rainforest simultaneously from satellite imagery.
+Multi-label classification of Amazon satellite image chips: a fine-tuned Swin Transformer predicts which of 17 atmospheric and land-cover labels (such as `clear`, `primary`, `road`, `slash_burn`) appear in each image.
 
 ---
 
 ## 🚀 Live Demo
-The trained model is deployed on Hugging Face Spaces with a clean Gradio web interface. You can upload any multi-spectral or standard RGB satellite crop to see the model infer in real-time.
 
-👉 **[Live Web Interface Link](https://huggingface.co/spaces/brkiii/amazon-satellite-radar)**
+The trained model runs on Hugging Face Spaces with a Gradio interface. Upload an RGB satellite image crop to see the predicted labels.
+
+👉 **[Open the live demo](https://huggingface.co/spaces/brkiii/amazon-satellite-radar)**
 
 ---
 
-## 🛠️ Technical Architecture & Innovations
+## 🛠️ Technical Architecture
 
-Unlike traditional CNN approaches (e.g., ResNet, EfficientNet) trained on generic consumer datasets like ImageNet, this architecture leverages state-of-the-art vision mechanisms optimized for complex spatial context:
+### 1. Backbone: Swin Transformer
+Uses an ImageNet-pretrained Swin Transformer (`swin_tiny_patch4_window7_224`), fine-tuned on the Amazon dataset. Its shifted-window attention models context across the whole image chip, which suits elongated structures such as roads, rivers and field boundaries.
 
-### 1. Spatial Attention (Swin Transformer V1)
-Utilizes `swin_tiny_patch4_window7_224` as the backbone feature extractor. The shifted window attention mechanism effectively captures long-range spatial correlations and geometric structures (such as linear road patterns, river bends, and blocky agricultural boundaries) that localized convolutional kernels often fail to extract.
-
-### 2. Asymmetric Loss (ASL) for Severe Class Imbalance
-Standard Binary Cross Entropy (BCE) fails heavily on multi-label earth observation data due to the dominance of frequent classes (e.g., `primary`, `clear`) over rare but critical ecological indicators (e.g., `slash_burn`, `blow_down`, `artisinal_mine`). 
-By implementing **Asymmetric Loss (ASL)**, the network dynamically down-weights easy negative spatial samples, forcing the gradient descent to focus entirely on learning high-frequency details of rare classes.
+### 2. Asymmetric Loss for class imbalance
+With standard binary cross-entropy, frequent labels such as `primary` and `clear` dominate training, while rare ones such as `slash_burn`, `blow_down` and `artisinal_mine` get little signal. **Asymmetric Loss (ASL)** down-weights easy negative labels so that the model learns more from the rare classes.
 
 ---
 
@@ -40,11 +38,11 @@ As a quick qualitative check, I ran the model on a textbook remote sensing image
 ## 📁 Repository Structure
 
 ```text
-├── app.py                # Gradio application script for deployment
-├── requirements.txt      # Deployment and local dependencies
-├── README.md             # Core project documentation
+├── app.py                # Gradio app used for the demo
+├── requirements.txt      # Dependencies
+├── README.md             # Project documentation
 └── notebooks/
-    └── amazon_satellite_analysis.ipynb  # End-to-end training and optimization notebook
+    └── amazon_satellite_analysis.ipynb  # Training and evaluation notebook
 ```
 
 ---
@@ -62,13 +60,15 @@ As a quick qualitative check, I ran the model on a textbook remote sensing image
    pip install -r requirements.txt
    ```
 
-3. Run the Gradio interface locally:
+3. Download the trained weights (`swin_amazon_beyni.pth`) from the [Releases page](https://github.com/7brki/amazon-satellite-swin-transformer/releases) and place the file in the project folder.
+
+4. Run the Gradio interface locally:
    ```bash
    python app.py
    ```
 
 ---
 
-## 🔬 Dataset Acknowledgements
-The dataset used is from the **"Planet: Understanding the Amazon from Space"** Kaggle competition. It contains high-resolution satellite imagery chips covering the Amazon basin, manually labeled by remote sensing experts into 17 co-occurring classes spanning atmospheric conditions, land cover, and land use types
-To run this project, download the pre-trained weights (swin_amazon_beyni.pth) from the release section or the project link
+## 🔬 Dataset
+
+The data comes from the Kaggle competition **[Planet: Understanding the Amazon from Space](https://www.kaggle.com/c/planet-understanding-the-amazon-from-space)**: satellite image chips of the Amazon basin, each labeled with any of 17 co-occurring classes covering atmospheric conditions, land cover and land use.
